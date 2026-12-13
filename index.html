@@ -159,15 +159,54 @@ footer .glass{padding:28px 32px;display:flex;justify-content:space-between;align
   .led,.led.round{width:110px;height:150px}.led.round{height:110px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+
+/* ---------- mirror designer ---------- */
+.designer{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.wall{min-height:520px;display:grid;place-items:center;background:linear-gradient(180deg,#d9dfe6,#c9d1da);position:relative;transition:background .6s}
+.wall.dim{background:linear-gradient(180deg,#2a3140,#1b212c)}
+.wall .tiles{position:absolute;left:0;right:0;bottom:0;height:90px;background:repeating-linear-gradient(90deg,#e9edf1 0 78px,#cfd6de 78px 80px);opacity:.9}
+.wall.dim .tiles{opacity:.25}
+.pm{position:relative;z-index:2;transition:all .5s cubic-bezier(.2,.8,.2,1);background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(190,215,230,.45) 50%,rgba(255,255,255,.6));border:1px solid #fff}
+.pm::after{content:"";position:absolute;top:10%;left:14%;width:16%;height:60%;border-radius:40px;background:linear-gradient(180deg,rgba(255,255,255,.9),transparent);transform:rotate(12deg)}
+.pm-size{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:3;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.85)}
+.wall-toggle{position:absolute;top:16px;right:16px;z-index:3;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.85);border:0;cursor:pointer}
+.ctrl{padding:30px;display:flex;flex-direction:column;gap:18px}
+.ctrl label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:10px 16px;border-radius:999px;border:1px solid #fff;background:rgba(255,255,255,.5);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.opt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sw{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:6px;border:2px solid #fff;box-shadow:0 0 0 1px #ccd}
+input[type=range]{padding:0;accent-color:var(--accent);background:none;border:0}
+/* ---------- basket ---------- */
+.basket-btn{position:fixed;right:92px;bottom:27px;z-index:60;display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;cursor:pointer;border:0;box-shadow:0 14px 30px -10px rgba(11,18,32,.6);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.basket-btn.show{transform:scale(1)}
+.basket-btn b{background:var(--accent2);color:var(--ink);border-radius:999px;padding:1px 8px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:80;padding:26px;display:flex;flex-direction:column;gap:14px;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);border-radius:28px 0 0 28px;background:rgba(255,255,255,.82)}
+.drawer.open{transform:none}
+.drawer h3{font-size:26px;letter-spacing:-.03em}
+.items{flex:1;overflow:auto;display:grid;gap:10px;align-content:start}
+.it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px;border-radius:16px;background:#fff;font-size:14px}
+.it small{display:block;color:var(--ink2)}
+.it input{width:70px;padding:8px;border-radius:10px;border:1px solid #dde3ea;text-align:center}
+.it button{border:0;background:none;font-size:18px;cursor:pointer;color:#a33}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{font:inherit;font-size:12px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px dashed #9fb0c2;background:transparent;cursor:pointer}
+.quick button:hover{background:#fff}
+.add-q{position:absolute;right:20px;bottom:20px;z-index:3;font:inherit;font-size:12px;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid #fff;background:rgba(255,255,255,.85);cursor:pointer;transition:.2s}
+.add-q:hover{background:var(--ink);color:#fff}
+.dark .add-q{display:none}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,30px);opacity:0;z-index:90;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;transition:.35s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){.designer{grid-template-columns:1fr}.wall{min-height:420px}.basket-btn{right:90px}}
 </style>
 </head>
 <body>
 <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div class="grain"></div>
 <nav class="glass" id="nav">
-  <a href="#" class="logo"><img src="https://riyaenterprise.co.in/catalogue/brand.webp" alt="Riya Enterprise logo" style="height:34px;width:auto;border-radius:8px" onerror="this.outerHTML='<span class=mk>R</span>'">Riya Enterprise<sup style="font-size:10px">®</sup></a>
+  <a href="#" class="logo"><span class="mk">R</span>Riya Enterprise<sup style="font-size:10px">®</sup></a>
   <div class="links">
-    <a href="#products">Products</a><a href="#industries">Industries</a><a href="#why">Why us</a><a href="#process">Bulk orders</a><a href="#contact">Contact</a>
+    <a href="#products">Products</a><a href="#designer">Mirror designer</a><a href="#industries">Industries</a><a href="#why">Why us</a><a href="#process">Bulk orders</a><a href="#contact">Contact</a>
   </div>
   <a href="#contact" class="btn btn-dark nav-cta">Get a quote →</a>
   <div class="burger" onclick="document.getElementById('nav').classList.toggle('open')">☰</div>
@@ -176,7 +215,7 @@ footer .glass{padding:28px 32px;display:flex;justify-content:space-between;align
   <div class="rev">
     <span class="pill glass"><b>Since 1991</b> Malad East, Mumbai</span>
     <h1>Mirrors that <span class="serif">glow.</span><br>Displays that <span class="serif">sell.</span></h1>
-    <p class="lead">625+ products under one roof — LED & designer mirrors, ceramic, glass & resin wash basins, bathroom cabinets, acrylic sign holders and sheets. Supplying offices, hotels, restaurants and interior projects across Mumbai since 1991.</p>
+    <p class="lead">LED bathroom mirrors, ceramic wash basins, mirror cabinets and crystal-clear acrylic displays — supplied to offices, hotels, restaurants and interior projects across Mumbai for over three decades.</p>
     <div class="cta">
       <a href="#products" class="btn btn-dark">Explore products →</a>
       <a href="https://wa.me/918976375132?text=Hi%20Riya%20Enterprise%2C%20I%20want%20a%20quote%20for%20" class="btn btn-wa" target="_blank">WhatsApp us</a>
@@ -184,14 +223,14 @@ footer .glass{padding:28px 32px;display:flex;justify-content:space-between;align
     <div class="stats">
       <div><b data-count="35">0</b><span>Years in business</span></div>
       <div><b data-count="9" data-suffix="+">0</b><span>Industries served</span></div>
-      <div><b data-count="625" data-suffix="+">0</b><span>Products</span></div>
+      <div><b>Bulk</b><span>Orders welcome</span></div>
     </div>
   </div>
   <div class="stage rev">
     <div class="mirror" id="mirror"></div>
-    <div class="chip glass c1"><i>💡</i><div><b>27 LED designs</b>+ 45 designer mirrors</div></div>
+    <div class="chip glass c1"><i>💡</i><div><b>LED backlit</b>Warm & cool light</div></div>
     <div class="chip glass c2"><i>🏨</i><div><b>Hotel & office</b>Projects</div></div>
-    <div class="chip glass c3"><i>📦</i><div><b>Custom sizes</b>On acrylic products</div></div>
+    <div class="chip glass c3"><i>📦</i><div><b>Bulk supply</b>Fast dispatch</div></div>
   </div>
 </header>
 <section id="products">
@@ -204,34 +243,48 @@ footer .glass{padding:28px 32px;display:flex;justify-content:space-between;align
       <a href="https://wa.me/918976375132?text=Hi%2C%20I%20want%20details%20of%20LED%20bathroom%20mirrors" target="_blank" class="card glass w2 h2 rev">
         <span class="tag">⭐ Best seller</span><span class="arrow">→</span>
         <div class="vis led"></div><div class="vis led round" style="right:230px;top:60%;width:110px;height:110px;opacity:.8"></div>
-        <div style="max-width:52%"><h3 style="font-size:34px">LED Bathroom Mirrors</h3><p>27 LED mirror designs, 45 designer mirrors, DiamondGlow range, aluminium & plastic frames, plain and shaped mirrors, shaving and convex parking mirrors.</p></div>
+        <div style="max-width:52%"><h3 style="font-size:34px">LED Bathroom Mirrors</h3><p>Framed & frameless, round, arch and rectangular. Backlit, touch-sensor and anti-fog options for homes, hotels and salons.</p></div>
       </a>
       <a href="https://wa.me/918976375132?text=Hi%2C%20I%20want%20details%20of%20wash%20basins" target="_blank" class="card glass w2 rev">
-        <span class="tag">Ceramic · Glass · Resin</span><span class="arrow">→</span><div class="vis basin"></div>
-        <div style="max-width:55%"><h3>Wash Basins & Vanities</h3><p>130+ ceramic bowls, corner bowls, glass & resin basins and glass vanity sets.</p></div>
+        <span class="tag">Ceramic</span><span class="arrow">→</span><div class="vis basin"></div>
+        <div style="max-width:55%"><h3>Wash Basins</h3><p>Countertop basins in round, oval, rectangle and corner shapes.</p></div>
       </a>
       <a href="https://wa.me/918976375132?text=Hi%2C%20I%20want%20details%20of%20mirror%20cabinets" target="_blank" class="card glass rev">
         <span class="tag">Storage</span><div class="vis cab" style="width:90px;height:120px"></div>
-        <div><h3>Cabinets & Shelves</h3><p>MC, JC & stainless steel cabinets, glass shelves.</p></div>
+        <div><h3>Mirror Cabinets</h3><p>Stainless steel, rust-free.</p></div>
       </a>
-      <div class="card glass dark rev" style="order:9">
+      <div class="card glass dark rev">
         <span class="tag">Trusted</span>
         <div><div class="big-num">1991</div><p>Three decades of supplying Mumbai's businesses.</p></div>
       </div>
       <a href="https://wa.me/918976375132?text=Hi%2C%20I%20want%20details%20of%20acrylic%20table%20stands" target="_blank" class="card glass w2 rev">
         <span class="tag">A5 · T-shape · L-shape</span><span class="arrow">→</span><div class="vis acr"></div>
-        <div style="max-width:58%"><h3>Acrylic Table Stands</h3><p>A5 & A4 sign holders and display stands for menus, price cards and reception — custom sizes on request.</p></div>
+        <div style="max-width:58%"><h3>Acrylic Table Stands</h3><p>Menu cards, price tags, reception signs and QR stands — crystal clear.</p></div>
       </a>
       <a href="https://wa.me/918976375132?text=Hi%2C%20I%20want%20details%20of%20acrylic%20wall%20pockets" target="_blank" class="card glass rev">
         <span class="tag">A4</span><div class="vis pocket" style="width:80px;height:110px"></div>
         <div><h3>Wall Pockets</h3><p>Notices & brochures.</p></div>
       </a>
-      <a href="https://wa.me/918976375132?text=Hi%2C%20I%20want%20details%20of%20bathroom%20accessories" target="_blank" class="card glass rev">
-        <span class="tag">Accessories</span><span class="arrow">→</span>
-        <div><h3>Bath Accessories</h3><p>Soap dispensers, towel racks, napkin rings, tumbler holders, showers & drains.</p></div>
+      <a href="https://wa.me/918976375132?text=Hi%2C%20I%20want%20details%20of%20washroom%20supplies" target="_blank" class="card glass rev">
+        <span class="tag">Supplies</span><span class="arrow">→</span>
+        <div><h3>Washroom & Cleaning</h3><p>Dispensers, accessories and daily supplies for facilities.</p></div>
       </a>
-    <a href="https://wa.me/918976375132?text=Hi%2C%20I%20want%20details%20of%20acrylic%20sheets%20and%20custom%20awards" target="_blank" class="card glass w2 rev"><span class="tag">Acrylic</span><span class="arrow">→</span><div class="vis acr" style="transform:none"></div><div style="max-width:58%"><h3>Acrylic Sheets, Desk Items & Custom Awards</h3><p>Sheets, craft supplies, desk accessories and custom awards made to your size.</p></div></a>
-      <a href="https://wa.me/918976375132?text=Hi%2C%20I%20want%20details%20of%20hotel%20and%20office%20supplies" target="_blank" class="card glass rev"><span class="tag">Business</span><div><h3>Hotel, Office & Clinic Supplies</h3><p>Cleaning, washroom, reception and clinic supplies.</p></div></a>
+    </div>
+  </div>
+</section>
+<section id="designer">
+  <div class="wrap">
+    <div class="head rev"><div><div class="eyebrow">New · Try it</div><h2>Design your <span class="serif">LED mirror.</span></h2></div><p class="sub">Choose the shape, size and light colour, see it live on a wall, and add it to your quote. We get the exact specification — no back-and-forth.</p></div>
+    <div class="designer">
+      <div class="glass wall rev" id="wall"><button class="wall-toggle" id="lights">🌙 Room lights off</button><div class="pm" id="pm"></div><div class="tiles"></div><div class="pm-size" id="pmsize"></div></div>
+      <div class="glass ctrl rev">
+        <div><label>Shape</label><div class="opts" data-k="shape"><button class="opt on" data-v="Rectangle">Rectangle</button><button class="opt" data-v="Round">Round</button><button class="opt" data-v="Arch">Arch</button><button class="opt" data-v="Oval">Oval</button><button class="opt" data-v="Capsule">Capsule</button></div></div>
+        <div><label>Width: <span id="wv">600</span> mm</label><input type="range" id="w" min="400" max="1200" step="50" value="600"></div>
+        <div><label>Height: <span id="hv">800</span> mm</label><input type="range" id="hgt" min="400" max="1500" step="50" value="800"></div>
+        <div><label>Light colour</label><div class="opts" data-k="light"><button class="opt on" data-v="Warm white (3000K)"><span class="sw" style="background:#ffcf8a"></span>Warm</button><button class="opt" data-v="Natural (4000K)"><span class="sw" style="background:#fff1d6"></span>Natural</button><button class="opt" data-v="Cool white (6000K)"><span class="sw" style="background:#d8ecff"></span>Cool</button></div></div>
+        <div><label>Frame</label><div class="opts" data-k="frame"><button class="opt on" data-v="Frameless">Frameless</button><button class="opt" data-v="Black frame">Black</button><button class="opt" data-v="Gold frame">Gold</button></div></div>
+        <div class="row"><input id="dq" type="number" min="1" value="1" placeholder="Qty"><button class="btn btn-dark" id="addm" style="justify-content:center">+ Add to quote</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -249,7 +302,7 @@ footer .glass{padding:28px 32px;display:flex;justify-content:space-between;align
     <div class="head rev"><div><div class="eyebrow">Why Riya</div><h2>Clear as <span class="serif">acrylic.</span></h2></div><p class="sub">No middlemen, no guesswork — just the right product, at the right quantity, delivered on time.</p></div>
     <div class="why">
       <div class="card glass rev"><div class="ico">🕰️</div><div><h3>35 years of trust</h3><p>Serving Mumbai businesses and contractors since 1991.</p></div></div>
-      <div class="card glass rev"><div class="ico">📦</div><div><h3>625+ products, one supplier</h3><p>Mirrors, basins, cabinets, accessories and acrylic — no need to buy from five vendors.</p></div></div>
+      <div class="card glass rev"><div class="ico">📦</div><div><h3>Bulk-ready supply</h3><p>Project quantities for offices, hotels and interior contractors.</p></div></div>
       <div class="card glass rev"><div class="ico">💬</div><div><h3>WhatsApp-first service</h3><p>Photos, sizes and quotes straight on WhatsApp.</p></div></div>
     </div>
   </div>
@@ -261,7 +314,7 @@ footer .glass{padding:28px 32px;display:flex;justify-content:space-between;align
       <div class="step glass rev"><div class="n">01</div><h4>Share your need</h4><p>Product, size and quantity on WhatsApp or the form.</p></div>
       <div class="step glass rev"><div class="n">02</div><h4>Get a quote</h4><p>Photos, options and bulk pricing.</p></div>
       <div class="step glass rev"><div class="n">03</div><h4>Confirm</h4><p>Lock the order; we prepare and pack.</p></div>
-      <div class="step glass rev"><div class="n">04</div><h4>Delivered</h4><p>Your order is packed and handed over.</p></div>
+      <div class="step glass rev"><div class="n">04</div><h4>Delivered</h4><p>Dispatched across Mumbai & beyond.</p></div>
     </div>
   </div>
 </section>
@@ -274,7 +327,7 @@ footer .glass{padding:28px 32px;display:flex;justify-content:space-between;align
       <form id="f">
         <div class="row"><input id="n" placeholder="Your name" required><input id="c" placeholder="Company / project"></div>
         <div class="row">
-          <select id="p"><option>LED Bathroom Mirrors</option><option>Wash Basins</option><option>Mirror Cabinets</option><option>Acrylic Table Stands</option><option>Acrylic Wall Pockets</option><option>Bathroom Accessories</option><option>Acrylic Sheets / Custom Awards</option><option>Hotel, Office & Clinic Supplies</option><option>Hangers & Mandirs</option></select>
+          <select id="p"><option>LED Bathroom Mirrors</option><option>Wash Basins</option><option>Mirror Cabinets</option><option>Acrylic Table Stands</option><option>Acrylic Wall Pockets</option><option>Washroom & Cleaning Supplies</option></select>
           <input id="q" placeholder="Quantity">
         </div>
         <textarea id="m" rows="3" placeholder="Sizes, finish, delivery location…"></textarea>
@@ -295,6 +348,17 @@ footer .glass{padding:28px 32px;display:flex;justify-content:space-between;align
 </section>
 <footer class="wrap"><div class="glass"><div><b style="color:var(--ink)">Riya Enterprise®</b> · Mumbai, India · Established 1991</div><div>© 2026 Riya Enterprise. All rights reserved.</div></div></footer>
 <a class="fab" href="https://wa.me/918976375132" target="_blank" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.200-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.300 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<button class="basket-btn" id="bb">🧾 Quote <b id="bc">0</b></button>
+<aside class="drawer glass" id="drawer">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3>Your quote list</h3><button class="opt" id="dclose">✕</button></div>
+  <p style="font-size:14px;color:var(--ink2)">Add everything you need — we'll reply with one combined price on WhatsApp.</p>
+  <div class="quick"><button data-a="LED Bathroom Mirror">+ LED mirror</button><button data-a="Ceramic Wash Basin">+ Wash basin</button><button data-a="Bathroom Cabinet">+ Cabinet</button><button data-a="Glass Shelf">+ Glass shelf</button><button data-a="Soap Dispenser">+ Soap dispenser</button><button data-a="Towel Rack">+ Towel rack</button><button data-a="A5 Acrylic Table Stand">+ Acrylic stand</button><button data-a="A4 Acrylic Wall Pocket">+ Wall pocket</button></div>
+  <div class="items" id="items"></div>
+  <input id="bn" placeholder="Your name / company">
+  <button class="btn btn-wa" id="bsend" style="justify-content:center">Send quote request on WhatsApp →</button>
+</aside>
+<div class="toast" id="toast"></div>
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rev').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
@@ -306,6 +370,37 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
 const t='Hi Riya Enterprise,\nName: '+v('n')+'\nCompany: '+v('c')+'\nProduct: '+v('p')+'\nQuantity: '+v('q')+'\nDetails: '+v('m');
 window.open('https://wa.me/918976375132?text='+encodeURIComponent(t),'_blank')});
 document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
+
+// ---------- mirror designer ----------
+const st={shape:'Rectangle',light:'Warm white (3000K)',frame:'Frameless'};
+const glow={'Warm white (3000K)':'255,200,130','Natural (4000K)':'255,236,205','Cool white (6000K)':'205,228,255'};
+const pm=document.getElementById('pm'),W=document.getElementById('w'),H=document.getElementById('hgt');
+function draw(){const w=+W.value,h=+H.value,s=0.32,pw=w*s,ph=(st.shape==='Round'?w:h)*s;
+ document.getElementById('wv').textContent=w;document.getElementById('hv').textContent=st.shape==='Round'?w:h;
+ const r={Rectangle:'14px',Round:'50%',Arch:(pw/2)+'px '+(pw/2)+'px 14px 14px',Oval:'50% / 50%',Capsule:(pw/2)+'px'}[st.shape];
+ const c=glow[st.light],fr={Frameless:'1px solid #fff','Black frame':'8px solid #1c1f26','Gold frame':'8px solid #c9a24a'}[st.frame];
+ Object.assign(pm.style,{width:pw+'px',height:ph+'px',borderRadius:r,border:fr,boxShadow:'0 0 40px 10px rgba('+c+',.95),0 0 120px 40px rgba('+c+',.45),inset 0 0 24px rgba('+c+',.8)'});
+ document.getElementById('pmsize').textContent=st.shape+' · '+w+' × '+(st.shape==='Round'?w:h)+' mm';}
+document.querySelectorAll('.ctrl .opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[g.dataset.k]=b.dataset.v;draw()}));
+W.oninput=H.oninput=draw;draw();
+document.getElementById('lights').onclick=e=>{const w=document.getElementById('wall');w.classList.toggle('dim');e.target.textContent=w.classList.contains('dim')?'☀️ Room lights on':'🌙 Room lights off'};
+// ---------- quote basket ----------
+let Q=[];try{Q=JSON.parse(localStorage.getItem('riyaQ')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('riyaQ',JSON.stringify(Q))}catch(e){}};
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800)}
+function render(){const n=Q.reduce((a,b)=>a+(+b.q||0),0);document.getElementById('bc').textContent=Q.length;document.getElementById('bb').classList.toggle('show',Q.length>0);
+ document.getElementById('items').innerHTML=Q.length?Q.map((x,i)=>'<div class="it"><div><b>'+x.n+'</b>'+(x.d?'<small>'+x.d+'</small>':'')+'</div><div style="display:flex;gap:6px;align-items:center"><input type="number" min="1" value="'+x.q+'" data-i="'+i+'"><button data-r="'+i+'">✕</button></div></div>').join(''):'<p style="font-size:14px;color:var(--ink2)">Your list is empty — use the buttons above.</p>';save()}
+function add(n,d,q){Q.push({n:n,d:d||'',q:q||1});render();toast('✓ Added to quote list')}
+document.getElementById('addm').onclick=()=>add('LED Mirror (custom)',st.shape+', '+W.value+'×'+(st.shape==='Round'?W.value:H.value)+' mm, '+st.light+', '+st.frame,+document.getElementById('dq').value||1);
+document.querySelectorAll('.bento .card:not(.dark)').forEach(c=>{const t=c.querySelector('h3');if(!t)return;const b=document.createElement('button');b.className='add-q';b.textContent='+ Quote';b.onclick=e=>{e.preventDefault();e.stopPropagation();add(t.textContent)};c.appendChild(b)});
+document.querySelector('.quick').onclick=e=>{const b=e.target.closest('button');if(b)add(b.dataset.a)};
+document.getElementById('items').addEventListener('input',e=>{if(e.target.dataset.i){Q[+e.target.dataset.i].q=e.target.value;save()}});
+document.getElementById('items').addEventListener('click',e=>{if(e.target.dataset.r){Q.splice(+e.target.dataset.r,1);render()}});
+const dr=document.getElementById('drawer');document.getElementById('bb').onclick=()=>dr.classList.add('open');document.getElementById('dclose').onclick=()=>dr.classList.remove('open');
+document.getElementById('bsend').onclick=()=>{if(!Q.length){toast('Add at least one product');return}
+ const t='Hi Riya Enterprise, please send a quote for:\n\n'+Q.map((x,i)=>(i+1)+'. '+x.n+(x.d?' ('+x.d+')':'')+' × '+x.q).join('\n')+'\n\nName: '+(document.getElementById('bn').value||'-');
+ window.open('https://wa.me/918976375132?text='+encodeURIComponent(t),'_blank')};
+render();
 </script>
 </body>
 </html>
